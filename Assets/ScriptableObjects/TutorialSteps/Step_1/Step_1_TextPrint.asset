@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   waitForCompletion: 1
   textToPrint: Hey, there! Welcome to your first day here. You will be providing
-    people access to an internet connection
+    people with the connection to the internet

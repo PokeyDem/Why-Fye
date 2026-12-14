@@ -2874,7 +2874,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   amountOfStages: 4
   amountOfLevels: 6
-  completedLevels: []
+  stagesAndLevelsStateData: []
 --- !u!4 &451862249
 Transform:
   m_ObjectHideFlags: 0
@@ -6790,6 +6790,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2117445335}
     m_Modifications:
+    - target: {fileID: 1000894427134990701, guid: 93a545bee8228bc469cec8f5ae8d0827,
+        type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3806133735195298515, guid: 93a545bee8228bc469cec8f5ae8d0827,
         type: 3}
       propertyPath: m_Name

@@ -22,8 +22,12 @@ namespace Managers
         private bool _levelLoaded;
 
         private int _targetLevelToLoad;
+        
+        private int _previousLevelToLoad;
 
         private int _targetStage;
+
+        private int _previousTargetStage;
     
         private bool _isTutorialActive;
     
@@ -106,6 +110,7 @@ namespace Managers
             if (level + 1 < amountOfLevels)
             {
                 stagesAndLevelsStateData[stage].unlockedLevels[level + 1] = true;
+                _previousLevelToLoad = _targetLevelToLoad;
                 _targetLevelToLoad++;
             }
             else
@@ -140,6 +145,9 @@ namespace Managers
             if (_targetStage + 1 >= amountOfStages)
                 return;
             
+            _previousLevelToLoad = _targetLevelToLoad;
+            _previousTargetStage = _targetStage;
+            
             _targetLevelToLoad = 1;
             _targetStage++;
             
@@ -152,10 +160,21 @@ namespace Managers
         {
             _targetStage = stageIndex;
         }
+        
 
-        public int GetTargetLevelStage()
+        public int GetTargetStage()
         {
             return _targetStage;
+        }
+        
+        public int GetPreviousTargetStage()
+        {
+            return _previousTargetStage;
+        }
+
+        public int GetPreviousLevel()
+        {
+            return _previousLevelToLoad;
         }
 
         public List<StageLevelsData> GetUnlockedLevelsData()
@@ -192,6 +211,7 @@ namespace Managers
 
         public int GetRawLevelIndex()
         {
+            Debug.Log("Raw index: _targetLevelToLoad: " + _targetLevelToLoad + " _targetStage: " + _targetStage + " amountOfLevels: " + amountOfLevels + "");
             return (_targetLevelToLoad - 1) + (_targetStage) * amountOfLevels;
         }
 

@@ -113,7 +113,7 @@ namespace Managers.Menus
         private void ValidateStages()
         {
             mainMenuUIManager.ValidateStageButtons(GameManager.Instance.GetUnlockedLevelsData());
-            mainMenuUIManager.ValidateLevelButtons(GameManager.Instance.GetTargetLevelStage());
+            mainMenuUIManager.ValidateLevelButtons(GameManager.Instance.GetTargetStage());
         }
     
         public void OnExitButtonClick(){ 

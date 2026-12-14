@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Step_6_PrintText
   m_EditorClassIdentifier: 
   waitForCompletion: 1
-  textToPrint: Well, the thing is, in our world the router needs to be in direct
-    line of sight to provide a signal
+  textToPrint: The thing is, in our world the router needs to be in direct line of
+    sight to provide a signal

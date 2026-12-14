@@ -46,10 +46,12 @@ public class TutorialManager : MonoBehaviour
         if (skipTutorial)
             return;
         
-        if (GameManager.Instance.GetTargetLevel() == 1)
-        {
-            EnableTutorial();
-        }
+        Debug.Log("Target stage: " + GameManager.Instance.GetTargetStage() + " Target level: " + GameManager.Instance.GetTargetLevel());
+        if (GameManager.Instance.GetRawLevelIndex() > 0)
+            return;
+        
+        EnableTutorial();
+        
     }
 
     private void InitializeTutorialContext()

@@ -1,3 +1,4 @@
+using System;
 using ScriptableObjects;
 using Systems;
 using UnityEngine;
@@ -31,7 +32,7 @@ namespace Managers
             _connectionsManager = FindObjectOfType<ConnectionsManager>();
             _hudManager = FindObjectOfType<HUDManager>();
             _sceneLoader = FindObjectOfType<SceneLoader>();
-            _sceneLoader.SwitchLevelEnv(GameManager.Instance.GetTargetLevelStage(), GameManager.Instance.GetTargetLevel(), CleanUpLevel, InitializeNewLevel, true);
+            _sceneLoader.SwitchLevelEnv(GameManager.Instance.GetPreviousTargetStage(), GameManager.Instance.GetTargetStage(), GameManager.Instance.GetPreviousLevel(), GameManager.Instance.GetTargetLevel(), CleanUpLevel, InitializeNewLevel, true);
         }
 
         private void ReceiversConnected()
@@ -47,8 +48,8 @@ namespace Managers
         public void OnCompleteLevelClick()
         {
             _hudManager.HideCompleteButton();
-            GameManager.Instance.MarkAsCompleted(GameManager.Instance.GetTargetLevelStage(), GameManager.Instance.GetTargetLevel() - 1);
-            _sceneLoader.SwitchLevelEnv(GameManager.Instance.GetTargetLevelStage(), GameManager.Instance.GetTargetLevel(), CleanUpLevel, InitializeNewLevel, false);
+            GameManager.Instance.MarkAsCompleted(GameManager.Instance.GetTargetStage(), GameManager.Instance.GetTargetLevel() - 1);
+            _sceneLoader.SwitchLevelEnv(GameManager.Instance.GetPreviousTargetStage(), GameManager.Instance.GetTargetStage(), GameManager.Instance.GetPreviousLevel(), GameManager.Instance.GetTargetLevel(), CleanUpLevel, InitializeNewLevel, false);
         }
 
         private void InitializeNewLevel()
@@ -57,8 +58,15 @@ namespace Managers
         
             if (GameManager.Instance.IsTutorialActive())
                 return;
-        
-            _objectPlacementSystem.Initialize(levelsData.levelsData[GameManager.Instance.GetRawLevelIndex()]);
+
+            try
+            {
+                _objectPlacementSystem.Initialize(levelsData.levelsData[GameManager.Instance.GetRawLevelIndex()]);
+            }
+            catch (ArgumentOutOfRangeException e)
+            {
+                Debug.Log(e + ": index: " + GameManager.Instance.GetRawLevelIndex());
+            }
         }
 
         private void CleanUpLevel()

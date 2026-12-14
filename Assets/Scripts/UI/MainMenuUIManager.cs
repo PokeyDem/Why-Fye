@@ -28,7 +28,7 @@ namespace UI
         private List<StageLevelsData> _stagesAndLevelsData;
         private bool _buttonsInitialized = false;
 
-        public void ValidateStageButtons(List<StageLevelsData> completedLevels)
+        public void ValidateStageButtons(List<StageLevelsData> completedStages)
         {
             if (!_buttonsInitialized)
             {
@@ -36,15 +36,30 @@ namespace UI
                 _buttonsInitialized = true;
             }
         
-            _stagesAndLevelsData = completedLevels;
-            for (int i = 0; i < completedLevels.Count; i++)
+            _stagesAndLevelsData = completedStages;
+            for (int i = 0; i < completedStages.Count; i++)
             {
-                if (completedLevels[i].isStageUnlocked || i == 0)
+                if (completedStages[i].completedLevels[^1])
                 {
+                    var stage = completedStages[i];
+                    stage.isStageCompleted = true;
+                    completedStages[i] = stage;
+                }
+                if (i > 0 && completedStages[i - 1].isStageCompleted)
+                {
+                    var stage = completedStages[i];
+                    stage.isStageUnlocked = true;
+                    completedStages[i] = stage;
+                }
+                
+                if (completedStages[i].isStageUnlocked)
+                {
+                    Debug.Log("Stage " + i + " is unlocked");
                     stageButtons[i].UnlockButton();
                 }
                 else
                 {
+                    Debug.Log("Stage " + i + " is locked");
                     stageButtons[i].LockButton();
                 }
             }

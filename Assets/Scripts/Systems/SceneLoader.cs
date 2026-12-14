@@ -14,10 +14,12 @@ namespace Systems
         [SerializeField] private String mainMenuLevelName;
 
         private int _currentSceneIndex;
-        public void SwitchLevelEnv(int stageIndex, int levelIndex, Action onCleanUp, Action onInitialization, bool isInitialBoot)
+        private int _previousSceneIndex;
+        public void SwitchLevelEnv(int previousStageIndex, int stageIndex, int previousLevelIndex, int levelIndex, Action onCleanUp, Action onInitialization, bool isInitialBoot)
         {
      
             _currentSceneIndex = (stageIndex + 1) * 10 + levelIndex;
+            _previousSceneIndex = (previousStageIndex + 1) * 10 + previousLevelIndex;
             StartCoroutine(LoadSequenceCoroutine(_currentSceneIndex, onCleanUp, onInitialization, isInitialBoot));
         }
 
@@ -36,9 +38,14 @@ namespace Systems
             if (index-1 > 0 && !isInitialBoot)
             {
                 onCleanUp?.Invoke();
-                string sceneToUnload = levelName + (index-1) + "_Env";
+                string sceneToUnload = levelName + _previousSceneIndex + "_Env";
+                Debug.Log("Unloading scene: " + sceneToUnload);
                 AsyncOperation unloadOp = SceneManager.UnloadSceneAsync(sceneToUnload);
                 yield return unloadOp;
+            }
+            else
+            {
+                Debug.Log("No previous scene to unload, index: " + index + " IsInitialBoot: " + isInitialBoot + "");
             }
         
             string sceneToLoad = levelName + index + "_Env";
