@@ -32,4 +32,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Level Environments/Level_21_Env.unity
     guid: 7145f27a24c09d74b8faa4687413b9a9
+  - enabled: 1
+    path: Assets/Scenes/Level Environments/Level_22_Env.unity
+    guid: c68f2b338b8556e469c186c51d7f84c2
   m_configObjects: {}

@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   devicesData:
   - deviceType: 0
-    deviceAmount: 3
+    deviceAmount: 1
   - deviceType: 1
-    deviceAmount: 3
+    deviceAmount: 0
   - deviceType: 2
-    deviceAmount: 3
+    deviceAmount: 4
