@@ -39,7 +39,7 @@ namespace Systems
             {
                 onCleanUp?.Invoke();
                 string sceneToUnload = levelName + _previousSceneIndex + "_Env";
-                Debug.Log("Unloading scene: " + sceneToUnload);
+                Debug.Log("Unloading scene: " + sceneToUnload + " | Previous Index: " + _previousSceneIndex + " | Current Index: " + index);
                 AsyncOperation unloadOp = SceneManager.UnloadSceneAsync(sceneToUnload);
                 yield return unloadOp;
             }

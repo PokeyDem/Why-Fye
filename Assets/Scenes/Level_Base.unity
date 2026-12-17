@@ -4765,8 +4765,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   zoomSpeed: 0.006
-  minZoom: 1.15
-  maxZoom: 2.8
+  minZoom: 1
+  maxZoom: 3.5
   currentZoom: 0
   playerControls: {fileID: 11400000, guid: 449cedcae971b9a408b8289741af9163, type: 2}
 --- !u!1001 &1611370097

@@ -111,6 +111,7 @@ namespace Managers
             {
                 stagesAndLevelsStateData[stage].unlockedLevels[level + 1] = true;
                 _previousLevelToLoad = _targetLevelToLoad;
+                _previousTargetStage = _targetStage;
                 _targetLevelToLoad++;
             }
             else
