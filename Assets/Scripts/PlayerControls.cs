@@ -10,7 +10,7 @@ public class PlayerControls : ScriptableObject, PlayerInputActions.IPlayerContro
     [SerializeField] private float doubleTapTimeWindow = 0.5f;
     [SerializeField] private float doubleTapDistanceTolerance = 0.05f;
     [SerializeField] private float placementTapIndicationDelay = 0.2f;
-    [SerializeField] private float cancelPlacementOnMovementThreshold = 0.2f;
+    [SerializeField] private float placementDragTolerance = 0.02f;
     
     [NonSerialized] public Vector2 LookDelta;
     [NonSerialized] public Vector2 PreviousDelta;
@@ -21,6 +21,8 @@ public class PlayerControls : ScriptableObject, PlayerInputActions.IPlayerContro
     [NonSerialized] private float _lastTapTime;
     [NonSerialized] private Vector2 _lastTapPosition;
     [NonSerialized] private bool _isHolding;
+    [NonSerialized] private float _dragDistance;
+    [NonSerialized] private bool _isDraggingCamera;
 
     private bool _isZooming;
     
@@ -65,11 +67,18 @@ public class PlayerControls : ScriptableObject, PlayerInputActions.IPlayerContro
     public void OnPlaceObject(InputAction.CallbackContext context)
     {
         if (context.started)
+        {
+            ResetDragTracking();
             OnScreenClickDetected?.Invoke();
+        }
             
         if (context.performed)
         {
             _isHolding = true;
+            
+            if (_isDraggingCamera)
+                return;
+            
             OnStartPlacement?.Invoke();
         }
 
@@ -77,6 +86,7 @@ public class PlayerControls : ScriptableObject, PlayerInputActions.IPlayerContro
         {
             _isHolding = false;
             OnStopPlacement?.Invoke();
+            ResetDragTracking();
         }
     }
 
@@ -142,12 +152,22 @@ public class PlayerControls : ScriptableObject, PlayerInputActions.IPlayerContro
         PreviousDelta = LookDelta;
         LookDelta = context.ReadValue<Vector2>();
         
-        // Once the placement indicator has started filling, movement no longer cancels it
-        if (IsCameraLocked)
+        if (IsCameraLocked || _isDraggingCamera)
             return;
 
-        if (context.started && Vector2.SqrMagnitude(LookDelta - PreviousDelta) > cancelPlacementOnMovementThreshold)
+        _dragDistance += LookDelta.magnitude;
+
+        if (_dragDistance > Screen.width * placementDragTolerance)
+        {
+            _isDraggingCamera = true;
             OnStopPlacement?.Invoke();
+        }
+    }
+
+    private void ResetDragTracking()
+    {
+        _dragDistance = 0f;
+        _isDraggingCamera = false;
     }
 
     public void OnCameraOrbitContact(InputAction.CallbackContext context)
@@ -155,6 +175,7 @@ public class PlayerControls : ScriptableObject, PlayerInputActions.IPlayerContro
         if (context.started)
         {
             IsOrbiting = true;
+            ResetDragTracking();
         }
         
         if (context.canceled)
