@@ -15,6 +15,7 @@ public class PlayerControls : ScriptableObject, PlayerInputActions.IPlayerContro
     [NonSerialized] public Vector2 LookDelta;
     [NonSerialized] public Vector2 PreviousDelta;
     [NonSerialized] public bool IsOrbiting;
+    [NonSerialized] public bool IsCameraLocked;
     [NonSerialized] public Vector2 OnScreenPosition;
     
     [NonSerialized] private float _lastTapTime;
@@ -44,6 +45,7 @@ public class PlayerControls : ScriptableObject, PlayerInputActions.IPlayerContro
     private void OnDisable()
     {
         IsOrbiting = false;
+        IsCameraLocked = false;
         _isHolding = false;
         _playerInput.PlayerControl.Disable();
     }
@@ -140,6 +142,10 @@ public class PlayerControls : ScriptableObject, PlayerInputActions.IPlayerContro
         PreviousDelta = LookDelta;
         LookDelta = context.ReadValue<Vector2>();
         
+        // Once the placement indicator has started filling, movement no longer cancels it
+        if (IsCameraLocked)
+            return;
+
         if (context.started && Vector2.SqrMagnitude(LookDelta - PreviousDelta) > cancelPlacementOnMovementThreshold)
             OnStopPlacement?.Invoke();
     }

@@ -37,6 +37,7 @@ namespace Systems
         private Vector3 _currentSurfaceNormal;
         private Transform _lastHitDevice;
         private bool _isInRemoveMode;
+        private Vector2 _placementScreenPos;
         private List<int> _amountOfDevices = new List<int>();
     
         public static event Action<List<int>> OnDeviceAmountUpdate;
@@ -93,6 +94,7 @@ namespace Systems
             if (!placementModeEnabled)
                 return;
         
+            _placementScreenPos = playerControls.OnScreenPosition;
             CheckThePosition();
         
             if (_isInRemoveMode && _lastHitDevice == null)
@@ -101,12 +103,20 @@ namespace Systems
             if (!_isInRemoveMode && (_amountOfDevices[selectedPrefabIndex] == 0 || !_validPos))
                 return;
         
-            placementIndicator.StartFilling(PlaceObject, playerControls.OnScreenPosition);
+            playerControls.IsCameraLocked = true;
+            placementIndicator.StartFilling(OnPlacementFillCompleted, _placementScreenPos);
         }
 
         private void StopPlacingObject()
         {
+            playerControls.IsCameraLocked = false;
             placementIndicator.StopFilling();
+        }
+
+        private void OnPlacementFillCompleted()
+        {
+            playerControls.IsCameraLocked = false;
+            PlaceObject();
         }
 
         private void PlaceObject()
@@ -135,7 +145,7 @@ namespace Systems
         {
             _lastHitDevice = null;
         
-            Ray ray = _camera.ScreenPointToRay(playerControls.OnScreenPosition);
+            Ray ray = _camera.ScreenPointToRay(_placementScreenPos);
             Debug.DrawRay(ray.origin, ray.direction, Color.red, 10000);
             RaycastHit hit;
 
@@ -197,6 +207,7 @@ namespace Systems
         public void DisablePlacement()
         {
             placementModeEnabled = false;
+            StopPlacingObject();
             OnSystemStateUpdated?.Invoke();
         }
 

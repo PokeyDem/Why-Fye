@@ -63,6 +63,9 @@ namespace Camera
         
             float difference = curMagnitude - prevMagnitude;
 
+            if (playerControls.IsCameraLocked)
+                return;
+
             ZoomCamera(difference * zoomSpeed);
         }
 

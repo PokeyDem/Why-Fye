@@ -38,7 +38,7 @@ namespace Camera
 
         private void LateUpdate()
         {
-            if (playerControls.IsOrbiting && !_autoRotation)
+            if (playerControls.IsOrbiting && !playerControls.IsCameraLocked && !_autoRotation)
             {
                 RotateCamera();
             }
